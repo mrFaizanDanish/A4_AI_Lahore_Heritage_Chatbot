@@ -28,6 +28,9 @@ and sources on the HTML page
 | `ingest.py` | From Assignment 03: loads, splits, encodes and saves the documents |
 | `evaluate.py` | From Assignment 03: measures retrieval accuracy |
 | `check_access.py` | Extra: tests if Groq, Hugging Face and Astra DB can be reached from the server |
+| `show_chunks.py` | Extra: prints the 3 chunks that `retrieve()` returns for a question |
+| `timing.py` | Extra: measures the response time of `/ask` (standard library only) |
+| `screenshots/` | Extra screenshots of the local tests |
 | `templates/index.html` | Chatbot page with HTML, CSS and JavaScript |
 | `data/` | The five text files |
 | `requirements.txt` | Libraries with exact versions |
