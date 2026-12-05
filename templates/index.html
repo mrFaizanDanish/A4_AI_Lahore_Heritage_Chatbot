@@ -6,69 +6,177 @@
 <title>Lahore Heritage Guide Chatbot</title>
 <link rel="icon" href="data:,">
 <style>
+  :root {
+    --accent: #1f4e79;
+    --accent-dark: #163a5c;
+    --text: #1f2933;
+    --muted: #616e7c;
+    --border: #d9dee4;
+    --bg: #f5f7fa;
+    --error: #b42318;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #f4f1ea;
-    color: #222;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
   }
   header {
-    background: #7a1f1f;
-    color: #fff;
-    padding: 24px 16px;
-    text-align: center;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
   }
-  header h1 { margin: 0 0 6px; font-size: 26px; }
-  header p { margin: 0; font-size: 15px; opacity: 0.9; }
-  main { max-width: 760px; margin: 28px auto; padding: 0 16px; }
+  .bar {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 20px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--accent);
+  }
+  header p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  main {
+    max-width: 760px;
+    margin: 28px auto;
+    padding: 0 20px;
+  }
   .card {
     background: #fff;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
     margin-bottom: 18px;
   }
-  label { display: block; font-weight: 600; margin-bottom: 8px; }
-  form { display: flex; gap: 10px; }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  form {
+    display: flex;
+    gap: 10px;
+  }
   input[type="text"] {
     flex: 1;
-    padding: 12px;
+    padding: 11px 14px;
     font-size: 16px;
-    border: 1px solid #bbb;
+    border: 1px solid var(--border);
     border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+  }
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.15);
   }
   button {
-    padding: 12px 22px;
-    font-size: 16px;
-    border: none;
-    border-radius: 6px;
-    background: #7a1f1f;
-    color: #fff;
+    font-family: inherit;
     cursor: pointer;
   }
-  button:disabled { background: #999; cursor: wait; }
-  .examples { margin-top: 12px; font-size: 14px; color: #555; }
-  .examples button {
-    background: #efe7da;
-    color: #5a3a1a;
-    padding: 6px 10px;
-    font-size: 13px;
-    margin: 4px 4px 0 0;
+  #ask-button {
+    padding: 11px 26px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
   }
-  #status { min-height: 22px; margin: 0 0 12px; color: #555; }
-  #status.error { color: #b00020; font-weight: 600; }
-  #answer { white-space: pre-wrap; line-height: 1.6; margin: 0; }
-  #sources { margin: 8px 0 0; padding-left: 20px; }
+  #ask-button:hover { background: var(--accent-dark); }
+  #ask-button:disabled {
+    background: #9aa5b1;
+    cursor: wait;
+  }
+  .examples {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .example {
+    margin: 6px 6px 0 0;
+    padding: 5px 10px;
+    font-size: 13px;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .example:hover { border-color: var(--accent); }
+  #status {
+    min-height: 24px;
+    margin: 0 0 14px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #status:empty { display: none; }
+  #status.error {
+    color: var(--error);
+    font-weight: 600;
+  }
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  #answer {
+    margin: 0 0 20px;
+    white-space: pre-wrap;
+    font-size: 16px;
+  }
+  #sources {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #sources li {
+    padding: 4px 10px;
+    font-size: 13px;
+    background: #eef3f8;
+    color: var(--accent);
+    border-radius: 4px;
+  }
+  #sources li.none {
+    background: #f1f3f5;
+    color: var(--muted);
+  }
   .hidden { display: none; }
-  h2 { font-size: 18px; margin: 0 0 10px; }
-  footer { text-align: center; font-size: 13px; color: #666; margin: 30px 0; }
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 30px 0;
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Lahore Heritage Guide Chatbot</h1>
-  <p>Ask about Lahore Fort, Badshahi Mosque, Shalimar Gardens, Minar-e-Pakistan and the Walled City</p>
+  <div class="bar">
+    <h1>Lahore Heritage Guide Chatbot</h1>
+    <p>Questions about Lahore Fort, Badshahi Mosque, Shalimar Gardens, Minar-e-Pakistan and the Walled City</p>
+  </div>
 </header>
 
 <main>
@@ -76,11 +184,11 @@
     <label for="question">Your question</label>
     <form id="ask-form">
       <input id="question" type="text" maxlength="500" autocomplete="off"
-             placeholder="Example: Who built the Badshahi Mosque and when?">
+             placeholder="Type a question about the heritage sites of Lahore">
       <button id="ask-button" type="submit">Ask</button>
     </form>
     <div class="examples">
-      Try:
+      Examples:
       <button type="button" class="example">Who built the Badshahi Mosque and when?</button>
       <button type="button" class="example">Which gates of the Walled City are still standing?</button>
       <button type="button" class="example">How many fountains are in Shalimar Gardens?</button>
@@ -92,12 +200,12 @@
   <section id="result" class="card hidden">
     <h2>Answer</h2>
     <p id="answer"></p>
-    <h2 style="margin-top:18px">Sources</h2>
+    <h2>Sources</h2>
     <ul id="sources"></ul>
   </section>
 </main>
 
-<footer>Answers are generated only from the documents of the Lahore Heritage Guide.</footer>
+<footer>Answers are generated only from the Lahore Heritage Guide documents.</footer>
 
 <script>
   const form = document.getElementById("ask-form");
@@ -108,16 +216,27 @@
   const answer = document.getElementById("answer");
   const sources = document.getElementById("sources");
 
-  function showStatus(message, isError) {
-    statusText.textContent = message;
+  function showStatus(message, isError, loading) {
+    statusText.replaceChildren();
     statusText.className = isError ? "error" : "";
+    if (loading) {
+      const spinner = document.createElement("span");
+      spinner.className = "spinner";
+      statusText.appendChild(spinner);
+    }
+    if (message) {
+      const text = document.createElement("span");
+      text.textContent = message;
+      statusText.appendChild(text);
+    }
   }
 
   function showSources(list) {
     sources.replaceChildren();
     if (list.length === 0) {
       const item = document.createElement("li");
-      item.textContent = "No source (the answer is not in the documents)";
+      item.className = "none";
+      item.textContent = "No source: the answer is not in the documents";
       sources.appendChild(item);
       return;
     }
@@ -131,11 +250,11 @@
   async function ask(question) {
     result.classList.add("hidden");
     if (!question) {
-      showStatus("Please type a question.", true);
+      showStatus("Please type a question.", true, false);
       return;
     }
     button.disabled = true;
-    showStatus("Searching the documents and writing the answer...", false);
+    showStatus("Searching the documents and writing the answer...", false, true);
     try {
       const response = await fetch("/ask", {
         method: "POST",
@@ -149,15 +268,15 @@
         data = {};
       }
       if (!response.ok) {
-        showStatus(data.error || "Server error (" + response.status + "). Please try again.", true);
+        showStatus(data.error || "Server error (" + response.status + "). Please try again.", true, false);
         return;
       }
       answer.textContent = data.answer;
       showSources(data.sources || []);
       result.classList.remove("hidden");
-      showStatus("", false);
+      showStatus("", false, false);
     } catch (error) {
-      showStatus("The server could not be reached. Please check the connection.", true);
+      showStatus("The server could not be reached. Please check the connection.", true, false);
     } finally {
       button.disabled = false;
     }
