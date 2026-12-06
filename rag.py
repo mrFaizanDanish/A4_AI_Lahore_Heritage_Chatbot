@@ -5,7 +5,8 @@ import textwrap
 from dotenv import load_dotenv
 from groq import Groq
 
-from ingest import get_collection, load_model
+from embedding import load_embedder
+from ingest import get_collection
 
 TOP_K = 3
 GROQ_MODEL = "openai/gpt-oss-120b"
@@ -27,7 +28,7 @@ _groq_client = None
 def get_model():
     global _model
     if _model is None:
-        _model = load_model()
+        _model = load_embedder()
     return _model
 
 

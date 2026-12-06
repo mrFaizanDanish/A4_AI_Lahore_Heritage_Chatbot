@@ -5,7 +5,6 @@ from pathlib import Path
 
 from astrapy import DataAPIClient
 from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
 
 DATA_DIR = Path(__file__).parent / "data"
 COLLECTION_NAME = "course_docs"
@@ -16,6 +15,7 @@ CHUNK_OVERLAP = 20
 
 
 def load_model():
+    from sentence_transformers import SentenceTransformer
     from huggingface_hub.utils import logging as hf_logging
     from transformers.utils import logging as tf_logging
     hf_logging.set_verbosity_error()
